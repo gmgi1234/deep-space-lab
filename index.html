@@ -77,7 +77,6 @@
   /* ---------- hero ---------- */
   #hero {
     position: relative; height: 100vh; min-height: 680px; overflow: hidden;
-    display: flex; align-items: center; justify-content: center;
     background: radial-gradient(ellipse 80% 60% at 50% 45%, #0d1436 0%, #070a1c 55%, #04050e 100%);
     cursor: crosshair; user-select: none; -webkit-user-select: none; touch-action: pan-y;
   }
@@ -85,37 +84,41 @@
   .hero-vignette {
     position: absolute; inset: 0; pointer-events: none;
     background:
-      radial-gradient(ellipse 48% 32% at 50% 50%, rgba(5,7,18,.5), transparent 72%),
-      radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(3,4,12,.6) 100%),
-      linear-gradient(180deg, rgba(5,6,15,.3) 0%, transparent 18%, transparent 76%, rgba(5,6,15,.94) 100%);
+      linear-gradient(90deg, rgba(4,6,16,.88) 0%, rgba(4,6,16,.56) 22%, rgba(4,6,16,0) 50%),
+      linear-gradient(0deg, rgba(4,6,16,.93) 0%, rgba(4,6,16,.4) 17%, transparent 34%),
+      radial-gradient(ellipse at 50% 46%, transparent 44%, rgba(3,4,12,.62) 100%),
+      linear-gradient(180deg, rgba(5,6,15,.3) 0%, transparent 16%);
   }
-  .hero-content { position: relative; z-index: 2; text-align: center; padding: 72px 24px 0; pointer-events: none; max-width: 1000px; }
+  .hero-content {
+    position: absolute; z-index: 3; left: clamp(20px, 5.6vw, 84px); bottom: clamp(88px, 12.5vh, 126px);
+    max-width: min(600px, 64vw); text-align: left; padding: 0; pointer-events: none;
+  }
   .eyebrow {
     display: inline-flex; align-items: center; gap: 10px;
-    font-family: var(--mono); font-size: 11.5px; letter-spacing: .28em; color: #9aa6d6;
-    padding: 8px 16px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
-    background: rgba(12,16,38,.5); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    font-family: var(--mono); font-size: 11px; letter-spacing: .24em; color: #9aa6d6;
+    padding: 7px 14px; border: 1px solid rgba(255,255,255,.12); border-radius: 999px;
+    background: rgba(12,16,38,.55); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
     text-transform: uppercase;
   }
-  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; }
+  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--cyan); box-shadow: 0 0 12px var(--cyan); animation: pulse 2s infinite; flex: none; }
   @keyframes pulse { 0%,100% { opacity: 1; transform: scale(1); } 50% { opacity: .3; transform: scale(.65); } }
   h1 {
-    margin-top: 28px; font-size: clamp(3.4rem, 10.5vw, 8.4rem); line-height: 1.02; font-weight: 800; letter-spacing: .05em;
+    margin-top: 20px; font-size: clamp(2.9rem, 6.4vw, 5.3rem); line-height: 1.02; font-weight: 800; letter-spacing: .06em;
     background: linear-gradient(100deg, #ffffff 0%, #b7c8ff 28%, #7de8dc 52%, #b79bff 78%, #ffffff 100%);
     background-size: 200% auto;
     -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter: drop-shadow(0 0 34px rgba(103,128,255,.38));
+    filter: drop-shadow(0 0 30px rgba(103,128,255,.36));
     animation: shimmer 8s linear infinite;
     padding-bottom: .06em;
   }
   @keyframes shimmer { to { background-position: 200% center; } }
-  .lead { margin: 16px auto 0; font-size: clamp(1rem, 1.8vw, 1.2rem); color: #b4bfe6; max-width: 580px; letter-spacing: .05em; text-shadow: 0 2px 20px rgba(4,6,16,.95), 0 0 44px rgba(4,6,16,.9); }
-  .hints { margin-top: 36px; display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .lead { margin: 14px 0 0; font-size: clamp(.96rem, 1.5vw, 1.12rem); color: #b4bfe6; max-width: 520px; letter-spacing: .05em; text-shadow: 0 2px 20px rgba(4,6,16,.95), 0 0 40px rgba(4,6,16,.9); }
+  .hints { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-start; }
   .hint {
-    font-size: 13px; color: #c6cdea; padding: 9px 16px; border-radius: 999px;
-    background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+    font-size: 12.5px; color: #c6cdea; padding: 8px 14px; border-radius: 999px;
+    background: rgba(255,255,255,.055); border: 1px solid rgba(255,255,255,.1);
     -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 7px;
   }
   .hint b { font-family: var(--mono); font-size: 11px; color: var(--cyan); font-weight: 600; letter-spacing: .08em; }
   .hud {
@@ -124,15 +127,30 @@
   }
   .hud b { color: #a9b6e6; font-weight: 500; }
   .scroll-cue {
-    position: absolute; bottom: 26px; left: 50%; transform: translateX(-50%); z-index: 3;
+    position: absolute; bottom: 26px; right: clamp(20px, 3.2vw, 44px); z-index: 3;
     display: flex; flex-direction: column; align-items: center; gap: 10px;
     text-decoration: none; color: #8d98c2; font-size: 12px; letter-spacing: .24em;
   }
   .scroll-cue i { width: 1px; height: 44px; background: linear-gradient(180deg, rgba(94,234,212,.6), transparent); position: relative; overflow: hidden; }
   .scroll-cue i::after { content: ""; position: absolute; left: 0; top: -45%; width: 100%; height: 45%; background: #fff; animation: drip 2.2s cubic-bezier(.6,0,.3,1) infinite; }
   @keyframes drip { to { top: 115%; } }
-  @media (max-width: 760px) { .hud { display: none; } }
-  @media (max-height: 700px) { .scroll-cue { display: none; } .hints { margin-top: 24px; } }
+  @media (max-width: 760px) {
+    .hud { display: none; }
+    .scroll-cue { display: none; }
+    .hero-content { left: 18px; right: 18px; bottom: 30px; max-width: none; }
+    .hero-vignette {
+      background:
+        linear-gradient(0deg, rgba(4,6,16,.95) 0%, rgba(4,6,16,.62) 22%, transparent 46%),
+        radial-gradient(ellipse at 50% 42%, transparent 42%, rgba(3,4,12,.6) 100%),
+        linear-gradient(180deg, rgba(5,6,15,.3) 0%, transparent 16%);
+    }
+    h1 { margin-top: 14px; font-size: clamp(2.5rem, 11.5vw, 3.6rem); letter-spacing: .05em; }
+    .lead { margin-top: 10px; font-size: .95rem; }
+    .hints { margin-top: 16px; gap: 7px; }
+    .hint { font-size: 11.5px; padding: 7px 11px; gap: 5px; }
+    .hint b { font-size: 10px; }
+  }
+  @media (max-height: 700px) and (min-width: 761px) { .scroll-cue { display: none; } .hero-content { bottom: 38px; } }
 
   /* ---------- sections ---------- */
   .section { position: relative; padding: 112px 24px; }
@@ -211,6 +229,36 @@
   .stats b { display: block; margin-top: 4px; font-size: 17px; color: #e8ecfa; font-weight: 600; letter-spacing: .02em; font-family: var(--sans); min-width: 56px; }
   .stats b.c-cyan { color: var(--cyan); }
   .stats b.c-amber { color: var(--amber); }
+  .stats b.c-rose { color: #fb7185; }
+  [hidden] { display: none !important; }
+  #mazeCanvas.playing { cursor: pointer; }
+  #mazeCanvas.marking { cursor: crosshair; }
+  .maze-playbar {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px;
+    padding: 16px 22px; border-top: 1px solid rgba(255,255,255,.07);
+    background: linear-gradient(180deg, rgba(94,234,212,.055), rgba(94,234,212,.015));
+  }
+  .dpad { display: grid; grid-template-columns: repeat(3, 40px); grid-template-rows: repeat(2, 36px); gap: 6px; flex: none; }
+  .dpad button {
+    appearance: none; -webkit-appearance: none; padding: 0;
+    border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.06); color: #dbe4ff;
+    border-radius: 10px; font-size: 16px; line-height: 1; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, border-color .2s, transform .12s, color .2s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .dpad button:hover { background: rgba(255,255,255,.12); border-color: rgba(255,255,255,.26); }
+  .dpad button:active { transform: scale(.92); background: rgba(94,234,212,.22); border-color: rgba(94,234,212,.55); color: #06131a; }
+  .dpad button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+  .dpad .d-up { grid-column: 2; grid-row: 1; }
+  .dpad .d-left { grid-column: 1; grid-row: 2; }
+  .dpad .d-down { grid-column: 2; grid-row: 2; }
+  .dpad .d-right { grid-column: 3; grid-row: 2; }
+  .play-tip { flex: 1 1 240px; font-size: 13px; color: var(--muted); line-height: 1.75; }
+  .play-tip b { color: #cfd8f8; font-family: var(--mono); font-size: 12px; font-weight: 500; }
+  .maze-playbar .art-actions { margin-left: auto; }
+  .btn.mark-on { background: rgba(244,63,94,.22); border-color: rgba(251,113,133,.7); color: #ffe4e6; box-shadow: 0 8px 26px rgba(244,63,94,.22); }
+  .btn.mark-on:hover { background: rgba(244,63,94,.3); border-color: rgba(251,113,133,.9); }
 
   /* ---------- synth ---------- */
   .synth-card { display: grid; grid-template-columns: 1.35fr 1fr; }
@@ -255,6 +303,9 @@
     .maze-stage { padding: 14px 14px 0; }
     .maze-bar { padding: 14px 16px 18px; }
     .stats { gap: 18px; }
+    .maze-playbar { padding: 14px 16px; gap: 12px; }
+    .dpad { grid-template-columns: repeat(3, 38px); grid-template-rows: repeat(2, 34px); }
+    .maze-playbar .art-actions { margin-left: 0; }
     .pad { aspect-ratio: 1 / .62; }
   }
 
@@ -337,21 +388,41 @@
       <div class="sec-head reveal">
         <div class="kicker">02 · ALGORITHM VISUALIZER</div>
         <h2>迷宫生成 × <em>BFS 最短路</em></h2>
-        <p class="sec-desc">递归回溯算法现场挖出一座完美迷宫，广度优先搜索像水波一样漫过通道，随后琥珀色的最短路径被逐格点亮。</p>
+        <p class="sec-desc">递归回溯算法现场挖出一座完美迷宫。点「自己走」亲自上阵，在分叉处用右键（或开启「标记不通」后点击）标出死路；也可以点「自动寻路」，看广度优先搜索像水波一样漫过通道、点亮最短路径。</p>
       </div>
       <div class="card reveal">
         <div class="maze-stage">
           <canvas id="mazeCanvas"></canvas>
         </div>
+        <div class="maze-playbar" id="mazePlayBar" hidden>
+          <div class="dpad" aria-label="方向控制">
+            <button type="button" class="d-up" data-dir="up" aria-label="向上">↑</button>
+            <button type="button" class="d-left" data-dir="left" aria-label="向左">←</button>
+            <button type="button" class="d-down" data-dir="down" aria-label="向下">↓</button>
+            <button type="button" class="d-right" data-dir="right" aria-label="向右">→</button>
+          </div>
+          <p class="play-tip"><b>方向键 / WASD</b> 或点同一行、同一列的通道移动，会自动滑到下一个路口；<b>右键</b>通道（或开「标记不通」后点击）标出死路；<b>R</b> 重来，<b>M</b> 切换标记。</p>
+          <div class="art-actions">
+            <button class="btn" id="mazeMark" type="button" aria-pressed="false">✕ 标记不通</button>
+            <button class="btn" id="mazeRestart" type="button">↺ 回到起点</button>
+            <button class="btn" id="mazeExit" type="button">退出试走</button>
+          </div>
+        </div>
         <div class="maze-bar">
-          <div class="stats">
+          <div class="stats" id="autoStats">
             <div>● 探索节点<b class="c-cyan" id="statVisited">0</b></div>
             <div>◆ 路径长度<b class="c-amber" id="statPath">0</b></div>
             <div>状态<b id="statState">等待开始</b></div>
           </div>
+          <div class="stats" id="playStats" hidden>
+            <div>● 步数<b class="c-cyan" id="playSteps">0</b></div>
+            <div>✕ 不通标记<b class="c-rose" id="playMarks">0</b></div>
+            <div>状态<b id="playState">轮到你走</b></div>
+          </div>
           <div class="art-actions">
             <button class="btn" id="mazeRegen" type="button">⟳ 重新生成</button>
-            <button class="btn primary" id="mazeSolve" type="button">▶ 开始寻路</button>
+            <button class="btn" id="mazeSolve" type="button">▶ 自动寻路</button>
+            <button class="btn primary" id="mazePlay" type="button">🎮 自己走</button>
           </div>
         </div>
       </div>
@@ -595,7 +666,7 @@
 
     ctx.globalCompositeOperation = 'source-over';
     ctx.clearRect(0, 0, W, H);
-    const cx = W / 2, cy = H * 0.5;
+    const cx = W / 2, cy = H * (W < 760 ? 0.42 : 0.47);
     const view = Math.min(W, H);
     const ZOOM = view / 820;
     const zScale = ZOOM * 1.15;
@@ -905,6 +976,16 @@
   const elVisited = document.getElementById('statVisited');
   const elPath = document.getElementById('statPath');
   const elState = document.getElementById('statState');
+  const elAutoStats = document.getElementById('autoStats');
+  const elPlayStats = document.getElementById('playStats');
+  const elPlayBar = document.getElementById('mazePlayBar');
+  const btnPlay = document.getElementById('mazePlay');
+  const btnExit = document.getElementById('mazeExit');
+  const btnRestart = document.getElementById('mazeRestart');
+  const btnMark = document.getElementById('mazeMark');
+  const elPlaySteps = document.getElementById('playSteps');
+  const elPlayMarks = document.getElementById('playMarks');
+  const elPlayState = document.getElementById('playState');
 
   const CELLS_W = 25, CELLS_H = 15;
   const COLS = CELLS_W * 2 + 1, ROWS = CELLS_H * 2 + 1;
@@ -919,6 +1000,16 @@
   let idxExplore = 0, idxPath = 0;
   let phase = 'idle'; // idle | explore | trace | done
   let rafId = null, lastT = 0, accExplore = 0, accPath = 0;
+
+  // ---- 自己走 + 标记死路 ----
+  let playActive = false, won = false, markMode = false;
+  let curCell = START, steps = 0, winAt = 0;
+  const marks = new Set();
+  let trail = [START];
+  let waypoints = [];
+  let disp = { x: 0, y: 0 };
+  let playRaf = null, playLast = 0, mazeInView = true;
+  const DIRS = { up: [-1, 0], down: [1, 0], left: [0, -1], right: [0, 1] };
 
   // ---- 递归回溯（迭代栈）生成完美迷宫 ----
   function generateMaze() {
@@ -1024,7 +1115,8 @@
   const cellPx = (i) => pad + (i % COLS) * cell;
   const cellPy = (i) => pad + ((i / COLS) | 0) * cell;
 
-  function drawMaze() {
+  function drawMaze(now) {
+    const nowT = now || performance.now();
     ctx.clearRect(0, 0, W, H);
     if (base) ctx.drawImage(base, 0, 0, W, H);
 
@@ -1088,6 +1180,44 @@
       ctx.restore();
     }
 
+    // 自己走：行走轨迹 + 不通标记
+    if (playActive) {
+      if (trail.length > 1) {
+        ctx.save();
+        ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        ctx.strokeStyle = 'rgba(125,211,252,0.5)';
+        ctx.lineWidth = Math.max(1.8, cell * 0.22);
+        ctx.shadowColor = 'rgba(56,189,248,0.55)'; ctx.shadowBlur = Math.max(4, cell * 0.45);
+        ctx.beginPath();
+        for (let k = 0; k < trail.length; k++) {
+          const c = centerOf(trail[k]);
+          if (k === 0) ctx.moveTo(c.x, c.y); else ctx.lineTo(c.x, c.y);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+      if (marks.size) {
+        ctx.save();
+        ctx.fillStyle = 'rgba(244,63,94,0.16)';
+        const mi = cell * 0.14, ms = cell * 0.72;
+        for (const idx of marks) ctx.fillRect(cellPx(idx) + mi, cellPy(idx) + mi, ms, ms);
+        ctx.strokeStyle = '#fb7185';
+        ctx.lineWidth = Math.max(1.4, cell * 0.13);
+        ctx.lineCap = 'round';
+        ctx.shadowColor = 'rgba(251,113,133,0.85)';
+        ctx.shadowBlur = Math.max(4, cell * 0.5);
+        const ma = cell * 0.3, mb = cell * 0.7;
+        ctx.beginPath();
+        for (const idx of marks) {
+          const px = cellPx(idx), py = cellPy(idx);
+          ctx.moveTo(px + ma, py + ma); ctx.lineTo(px + mb, py + mb);
+          ctx.moveTo(px + mb, py + ma); ctx.lineTo(px + ma, py + mb);
+        }
+        ctx.stroke();
+        ctx.restore();
+      }
+    }
+
     // 起点 / 终点标记
     const sxp = cellPx(START) + cell / 2, syp = cellPy(START) + cell / 2;
     const txp = cellPx(TARGET) + cell / 2, typ = cellPy(TARGET) + cell / 2;
@@ -1102,6 +1232,32 @@
     ctx.lineWidth = Math.max(1, cell * 0.12);
     ctx.beginPath(); ctx.arc(txp, typ, Math.max(3.6, cell * 0.55), 0, TAU); ctx.stroke();
     ctx.restore();
+
+    // 自己走：胜利脉冲 + 玩家棋子
+    if (playActive) {
+      if (won && nowT - winAt < 2800) {
+        const cc = centerOf(TARGET);
+        ctx.save();
+        ctx.lineWidth = Math.max(1.5, cell * 0.16);
+        for (let k = 0; k < 3; k++) {
+          const ph = (((nowT - winAt) / 1100) + k / 3) % 1;
+          ctx.strokeStyle = 'rgba(253,224,71,' + ((1 - ph) * 0.75).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(cc.x, cc.y, cell * (0.45 + ph * 2.2), 0, TAU); ctx.stroke();
+        }
+        ctx.restore();
+      }
+      const pr = Math.max(2.4, cell * 0.34);
+      ctx.save();
+      ctx.shadowColor = won ? '#fbbf24' : '#5eead4';
+      ctx.shadowBlur = Math.max(10, cell * 1.1);
+      ctx.fillStyle = won ? '#fde68a' : '#f0fdfa';
+      ctx.beginPath(); ctx.arc(disp.x, disp.y, pr, 0, TAU); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = won ? 'rgba(253,224,71,0.85)' : 'rgba(94,234,212,0.85)';
+      ctx.lineWidth = Math.max(1.2, cell * 0.12);
+      ctx.beginPath(); ctx.arc(disp.x, disp.y, pr + cell * 0.3, 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
   }
 
   function layout() {
@@ -1116,6 +1272,7 @@
     canvas.width = Math.round(W * DPR);
     canvas.height = Math.round(H * DPR);
     ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    if (playActive) { disp = centerOf(curCell); waypoints = []; }
     buildBase();
     drawMaze();
   }
@@ -1165,12 +1322,18 @@
     buildBase();
     explored = []; path = [];
     idxExplore = 0; idxPath = 0; phase = 'idle';
-    setState('等待开始');
-    updateStats();
-    drawMaze();
+    if (playActive) {
+      resetPlayState();
+      startPlayLoop();
+    } else {
+      setState('等待开始');
+      updateStats();
+    }
+    drawMaze(performance.now());
   });
 
   btnSolve.addEventListener('click', () => {
+    if (playActive) exitPlay();
     if (phase === 'explore' || phase === 'trace') return;
     const res = solveMaze();
     explored = res.order; path = res.path;
@@ -1183,6 +1346,201 @@
     rafId = requestAnimationFrame(animLoop);
   });
 
+  // ===================== 自己走 + 标记死路 =====================
+  function centerOf(idx) {
+    const c = idx % COLS, r = (idx / COLS) | 0;
+    return { x: pad + (c + 0.5) * cell, y: pad + (r + 0.5) * cell };
+  }
+  function stepCell(idx, dir) {
+    const c = idx % COLS, r = (idx / COLS) | 0, d = DIRS[dir];
+    const nc = c + d[1], nr = r + d[0];
+    if (nc < 0 || nc >= COLS || nr < 0 || nr >= ROWS) return -1;
+    const n = nr * COLS + nc;
+    return grid[n] === 0 ? n : -1;
+  }
+  function openDeg(idx) {
+    const c = idx % COLS, r = (idx / COLS) | 0;
+    let d = 0;
+    if (c > 0 && grid[idx - 1] === 0) d++;
+    if (c < COLS - 1 && grid[idx + 1] === 0) d++;
+    if (r > 0 && grid[idx - COLS] === 0) d++;
+    if (r < ROWS - 1 && grid[idx + COLS] === 0) d++;
+    return d;
+  }
+  // 朝一个方向滑行，直到下一个路口 / 拐角 / 死胡同 / 终点
+  function slideDest(from, dir) {
+    let p = stepCell(from, dir);
+    if (p < 0) return -1;
+    while (p !== TARGET) {
+      if (openDeg(p) >= 3) break;
+      const n = stepCell(p, dir);
+      if (n < 0) break;
+      p = n;
+    }
+    return p;
+  }
+  function updatePlayStats() {
+    elPlaySteps.textContent = steps;
+    elPlayMarks.textContent = marks.size;
+  }
+  function syncMarkUi() {
+    btnMark.classList.toggle('mark-on', markMode);
+    btnMark.setAttribute('aria-pressed', markMode ? 'true' : 'false');
+    btnMark.textContent = markMode ? '✕ 标记中…点通道' : '✕ 标记不通';
+    canvas.classList.toggle('marking', markMode);
+  }
+  function toggleMarkCell(idx) {
+    if (idx < 0 || idx === START || idx === TARGET) return;
+    if (grid[idx] !== 0) return;
+    if (marks.has(idx)) marks.delete(idx); else marks.add(idx);
+    elPlayMarks.textContent = marks.size;
+    drawMaze(performance.now());
+  }
+  function moveDir(dir) {
+    if (!playActive || won) return;
+    const dest = slideDest(curCell, dir);
+    if (dest < 0) return;
+    let p = curCell;
+    while (p !== dest) {
+      const n = stepCell(p, dir);
+      if (n < 0) break;
+      p = n; trail.push(p); steps++;
+    }
+    curCell = dest;
+    waypoints.push(centerOf(dest));
+    updatePlayStats();
+    if (curCell === TARGET) winPlay();
+    drawMaze(performance.now());
+  }
+  function winPlay() {
+    won = true; winAt = performance.now();
+    let shortest = 0;
+    try { shortest = Math.max(1, solveMaze().path.length - 1); } catch (e) {}
+    elPlayState.textContent = '🎉 找到出口！' + steps + ' 步' + (shortest ? ' · 最短 ' + shortest + ' 步' : '');
+    startPlayLoop();
+  }
+  function resetPlayState() {
+    curCell = START; steps = 0; won = false; winAt = 0;
+    marks.clear(); trail = [START]; waypoints = []; disp = centerOf(START);
+    markMode = false; syncMarkUi(); updatePlayStats();
+    elPlayState.textContent = '轮到你走';
+  }
+  function restartPlay() {
+    if (!playActive) return;
+    curCell = START; steps = 0; won = false; winAt = 0;
+    trail = [START]; waypoints = []; disp = centerOf(START);
+    updatePlayStats(); elPlayState.textContent = '轮到你走';
+    drawMaze(performance.now());
+    startPlayLoop();
+  }
+  function enterPlay() {
+    if (playActive) return;
+    stopAnim();
+    explored = []; path = []; idxExplore = 0; idxPath = 0; phase = 'idle';
+    playActive = true;
+    resetPlayState();
+    elAutoStats.hidden = true; elPlayStats.hidden = false;
+    elPlayBar.hidden = false;
+    btnPlay.hidden = true; btnSolve.hidden = true;
+    canvas.classList.add('playing');
+    updateStats();
+    drawMaze(performance.now());
+    startPlayLoop();
+  }
+  function exitPlay() {
+    if (!playActive) return;
+    playActive = false; won = false; markMode = false;
+    if (playRaf !== null) { cancelAnimationFrame(playRaf); playRaf = null; }
+    elAutoStats.hidden = false; elPlayStats.hidden = true;
+    elPlayBar.hidden = true;
+    btnPlay.hidden = false; btnSolve.hidden = false;
+    canvas.classList.remove('playing', 'marking');
+    setState('等待开始'); updateStats();
+    drawMaze(performance.now());
+  }
+  function startPlayLoop() {
+    if (playRaf !== null || !playActive) return;
+    playLast = performance.now();
+    playRaf = requestAnimationFrame(playLoop);
+  }
+  function playLoop(now) {
+    playRaf = null;
+    if (!playActive) return;
+    const dt = Math.min(6, Math.max(0.5, (now - playLast) / 16.667)) || 1;
+    playLast = now;
+    if (waypoints.length) {
+      const w = waypoints[0];
+      const k = Math.min(1, 0.26 * dt);
+      disp.x += (w.x - disp.x) * k;
+      disp.y += (w.y - disp.y) * k;
+      if (Math.hypot(w.x - disp.x, w.y - disp.y) < Math.max(0.7, cell * 0.03)) {
+        disp.x = w.x; disp.y = w.y; waypoints.shift();
+      }
+    }
+    if (mazeInView) drawMaze(now);
+    playRaf = requestAnimationFrame(playLoop);
+  }
+  function cellFromEvent(e) {
+    const r = canvas.getBoundingClientRect();
+    if (!r.width || !r.height) return -1;
+    const x = (e.clientX - r.left) * (W / r.width);
+    const y = (e.clientY - r.top) * (H / r.height);
+    const col = Math.floor((x - pad) / cell), row = Math.floor((y - pad) / cell);
+    if (col < 0 || col >= COLS || row < 0 || row >= ROWS) return -1;
+    const idx = row * COLS + col;
+    return grid[idx] === 0 ? idx : -1;
+  }
+
+  btnPlay.addEventListener('click', enterPlay);
+  btnExit.addEventListener('click', exitPlay);
+  btnRestart.addEventListener('click', restartPlay);
+  btnMark.addEventListener('click', () => {
+    if (!playActive) return;
+    markMode = !markMode;
+    syncMarkUi();
+  });
+  document.querySelectorAll('.dpad button').forEach((b) => {
+    const dir = b.dataset.dir;
+    b.addEventListener('pointerdown', (e) => { e.preventDefault(); moveDir(dir); });
+    b.addEventListener('click', (e) => { if (e.detail === 0) moveDir(dir); });
+  });
+  canvas.addEventListener('click', (e) => {
+    if (!playActive) return;
+    const idx = cellFromEvent(e);
+    if (idx < 0) return;
+    if (markMode) { toggleMarkCell(idx); return; }
+    if (won) return;
+    const c0 = curCell % COLS, r0 = (curCell / COLS) | 0;
+    const c1 = idx % COLS, r1 = (idx / COLS) | 0;
+    if (r1 === r0 && c1 !== c0) moveDir(c1 > c0 ? 'right' : 'left');
+    else if (c1 === c0 && r1 !== r0) moveDir(r1 > r0 ? 'down' : 'up');
+  });
+  canvas.addEventListener('contextmenu', (e) => {
+    if (!playActive) return;
+    e.preventDefault();
+    const idx = cellFromEvent(e);
+    if (idx >= 0) toggleMarkCell(idx);
+  });
+  window.addEventListener('keydown', (e) => {
+    if (!playActive || !mazeInView) return;
+    const tag = (e.target && e.target.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const k = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    let dir = null;
+    if (k === 'ArrowUp' || k === 'w') dir = 'up';
+    else if (k === 'ArrowDown' || k === 's') dir = 'down';
+    else if (k === 'ArrowLeft' || k === 'a') dir = 'left';
+    else if (k === 'ArrowRight' || k === 'd') dir = 'right';
+    if (dir) { e.preventDefault(); moveDir(dir); return; }
+    if (e.repeat) return;
+    if (k === 'm' || k === 'x') { markMode = !markMode; syncMarkUi(); }
+    else if (k === 'r') restartPlay();
+  });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver((es) => { mazeInView = es[0].isIntersecting; }, { threshold: 0.15 }).observe(canvas);
+  }
+
   let rzT = null;
   window.addEventListener('resize', () => {
     clearTimeout(rzT);
@@ -1193,6 +1551,8 @@
   layout();
   setState('等待开始');
   updateStats();
+  syncMarkUi();
+  updatePlayStats();
 })();
 
 /* =====================================================================
